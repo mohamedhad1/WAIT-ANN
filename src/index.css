@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-panel: #e9edf2;
+  --color-charcoal: #20252b;
+  --color-electric-orange: #ff8a00;
+  --color-industrial-red: #e53935;
+  --color-electric-blue: #1677ff;
+  --color-lime-highlight: #d7f000;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #20252b;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #20252b;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Clean architectural engineering grid on white */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(32, 37, 43, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 37, 43, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(22, 119, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 119, 255, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle bright studio spotlight */
+.bg-radial-studio {
+  background: radial-gradient(
+    ellipse 68% 55% at 55% 45%,
+    rgba(22, 119, 255, 0.055) 0%,
+    rgba(255, 138, 0, 0.04) 40%,
+    rgba(255, 255, 255, 0) 75%
+  );
+}
+
+/* Clean industrial scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f8fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1677ff;
+}
+
+@keyframes pulse-flow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow-line {
+  stroke-dasharray: 8 8;
+  animation: pulse-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-flow-line {
+    animation: none;
+  }
+}
